@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inscrição SENAR - Cursos Gratuitos</title>
+  <style>
+    :root {
+      --primary: #047857;
+      --primary-dark: #064e3b;
+      --primary-light: #ecfdf5;
+      --border: #d1d5db;
+      --text: #111827;
+      --muted: #6b7280;
+      --danger: #dc2626;
+      --bg: #f3f4f6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 16px 12px 48px;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 18px rgba(4, 120, 87, 0.22);
+    }
+    .hero small {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 21px;
+    }
+    .event-meta {
+      display: grid;
+      gap: 6px;
+      font-size: 14px;
+      opacity: 0.96;
+    }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      border: 1px solid #e5e7eb;
+    }
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 16px;
+      color: var(--primary-dark);
+      border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 8px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 600px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #374151;
+    }
+    .req { color: var(--danger); }
+    .field input, .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 15px;
+      background: #fff;
+      color: var(--text);
+    }
+    .field input[readonly] {
+      background: #f9fafb;
+      color: #4b5563;
+    }
+    .field input:focus, .field select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.14);
+    }
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .hint.ok { color: var(--primary); font-weight: 600; }
+    .hint.err { color: var(--danger); font-weight: 600; }
+    .checks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .check-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .lgpd-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--primary-light);
+      border: 1px solid #a7f3d0;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 13px;
+    }
+    .lgpd-box input { margin-top: 3px; width: 18px; height: 18px; }
+    .btn {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .btn-outline {
+      width: 100%;
+      background: #fff;
+      color: #374151;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--primary-dark);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+    .alert {
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .alert-err { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    .alert-ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .alert-warn { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+    .row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .spinner {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      border: 3px solid #d1fae5;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero" id="heroCard">
+      <small id="heroBadge">Sindicato Rural / SENAR • Inscrição Gratuita</small>
+      <h1 id="heroTitle">Carregando informações...</h1>
+      <div class="event-meta" id="heroMeta"></div>
+    </div>
+
+    <div id="loadingCard" class="card">
+      <p style="margin:0;font-size:15px;color:#374151;display:flex;align-items:center;">
+        <span class="spinner"></span>
+        <span>Carregando formulário de inscrição...</span>
+      </p>
+    </div>
+
+    <div id="portalErrorCard" class="card hidden">
+      <div class="alert alert-err" id="portalErrorText" style="margin-bottom:10px;">
+        Não foi possível carregar este portal de inscrições.
+      </div>
+      <p class="hint" style="margin:0 0 12px;font-size:13px;">
+        Se você recebeu este link pelo WhatsApp, solicite ao mobilizador do Sindicato Rural que reenvie o link oficial completo.
+      </p>
+      <button type="button" class="btn-outline" onclick="window.location.reload()">Tentar novamente</button>
+    </div>
+
+    <div id="confirmView" class="card hidden">
+      <div id="confirmInvalidBox" class="alert alert-err hidden">
+        ❌ <strong>Link de confirmação não encontrado ou expirado.</strong>
+        <br />
+        <span style="font-size:13px;">Entre em contato com o Sindicato Rural pelo WhatsApp se precisar de ajuda.</span>
+      </div>
+
+      <div id="confirmValidBox" class="hidden">
+        <h2>Confirmação de Presença</h2>
+
+        <div id="confirmWaitlistBanner" class="alert alert-warn hidden">
+          🎉 <strong>Surgiu uma vaga para você na Lista de Reserva!</strong>
+          <br />
+          <span style="font-size:13px;">Confirme abaixo o quanto antes se você pode comparecer para garantirmos sua vaga.</span>
+        </div>
+
+        <p style="font-size:15px;margin:0 0 12px;">
+          Participante: <strong id="confirmMaskedName">Participante</strong>
+        </p>
+
+        <div id="confirmDeadlineBox" class="alert alert-warn hidden" style="font-size:13px;"></div>
+        <div id="confirmCurrentStatus" class="alert hidden"></div>
+        <div id="confirmErrorBox" class="alert alert-err hidden"></div>
+        <div id="confirmResultBanner" class="alert alert-ok hidden"></div>
+
+        <div id="confirmButtonsBox" style="display:grid;gap:10px;margin-top:12px;">
+          <button type="button" id="btnConfirmYes" class="btn" onclick="submitConfirmationDecision('CONFIRMADO')">
+            ✅ Sim, confirmo minha presença
+          </button>
+          <button
+            type="button"
+            id="btnConfirmNo"
+            class="btn-outline"
+            style="border-color:#fca5a5;color:#991b1b;"
+            onclick="showDeclineStep()"
+          >
+            ❌ Não poderei ir (liberar minha vaga)
+          </button>
+        </div>
+
+        <div id="declineConfirmBox" class="alert alert-err hidden" style="margin-top:12px;">
+          <p style="margin:0 0 10px;font-size:14px;">
+            <strong>Tem certeza?</strong> Ao confirmar a desistência, sua vaga será liberada automaticamente para outro participante da Lista de Reserva.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button
+              type="button"
+              id="btnConfirmDeclineFinal"
+              class="btn"
+              style="background:#dc2626;"
+              onclick="submitConfirmationDecision('DESISTIU')"
+            >
+              Confirmar Desistência
+            </button>
+            <button type="button" class="btn-outline" onclick="hideDeclineStep()">Voltar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="heroWaitlistBanner" class="alert alert-warn hidden">
+      ⚠️ <strong>Turma Completa!</strong> Todas as vagas titulares já foram preenchidas, mas você ainda pode se inscrever na <strong>Lista de Reserva</strong> caso surja alguma desistência.
+    </div>
+
+    <div id="emptyState" class="card hidden">
+      <h2>Nenhum curso aberto no momento</h2>
+      <p>As inscrições para os próximos treinamentos serão divulgadas em breve nos grupos oficiais do Sindicato Rural.</p>
+      <p class="hint" style="margin-top:8px;">(Se você é o mobilizador, clique em <strong>Atualizar Formulário 24/7</strong> na aba Eventos do Mobilização Fácil para publicar os cursos abertos.)</p>
+    </div>
+
+    <div id="successCard" class="card hidden">
+      <div class="alert alert-ok">
+        ✅ <strong id="successMsg">Inscrição confirmada!</strong>
+      </div>
+      <div id="successWaitlistNote" class="alert alert-warn hidden">
+        📋 <strong>Lista de Reserva:</strong> Se surgir uma vaga por desistência, o Sindicato Rural entrará em contato pelo WhatsApp informado.
+      </div>
+      <p id="successDetails" style="font-size:14px;color:#374151;"></p>
+      <button type="button" class="btn" onclick="resetFormForAnother()">Fazer outra inscrição</button>
+    </div>
+
+    <form id="regForm" class="hidden" onsubmit="handleSubmit(event)">
+      <div id="eventMissingNotice" class="alert alert-err hidden"></div>
+      <div id="formError" class="alert alert-err hidden"></div>
+
+      <!-- ETAPA 1: Curso + CPF + Data de Nascimento -->
+      <div class="card" id="stepCpfCard">
+        <h2 id="stepCpfHeading">Passo 1: Curso, CPF e Data de Nascimento</h2>
+        <p class="hint" style="margin: -4px 0 12px; font-size: 13px;">
+          Informe seu CPF e Data de Nascimento. Se você já possui cadastro no sistema do SENAR, não precisará preencher o restante do formulário.
+        </p>
+        <div class="grid">
+          <div class="field" id="eventSelectField">
+            <label for="event_id">Escolha o Curso <span class="req">*</span></label>
+            <select id="event_id" required onchange="onEventChange()"></select>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="field">
+              <label for="cpf">CPF <span class="req">*</span></label>
+              <input id="cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" required oninput="onCpfInput(this)" />
+              <div id="cpfHint" class="hint">Digite os 11 dígitos do seu CPF.</div>
+            </div>
+
+            <div class="field">
+              <label for="dt_nascimento">Data de Nascimento <span class="req">*</span></label>
+              <input id="dt_nascimento" type="date" required />
+              <div class="hint">Usada para confirmar seu cadastro no sistema.</div>
+            </div>
+          </div>
+
+          <div id="cpfStepActions">
+            <button type="button" id="checkCpfBtn" class="btn" onclick="verifyCpfAndContinue()">Verificar Cadastro e Continuar</button>
+          </div>
+
+          <div id="cpfLockedActions" class="hidden">
+            <button type="button" id="resetCpfBtn" class="btn-outline" onclick="resetToCpfStep()">🔄 Trocar CPF, data ou curso</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aviso de inscrição duplicada no mesmo curso -->
+      <div id="alreadyRegisteredCard" class="card hidden">
+        <div class="alert alert-ok">
+          ℹ️ <strong id="alreadyRegisteredText">Este CPF já possui inscrição registrada neste curso!</strong>
+        </div>
+        <button type="button" id="alreadyResetBtn" class="btn-outline" onclick="resetToCpfStep()">Consultar outro CPF ou curso</button>
+      </div>
+
+      <!-- ETAPA 2A: Cadastro encontrado (somente confirmação) -->
+      <div id="fastTrackCard" class="card hidden">
+        <h2>Passo 2: Confirmação da Inscrição</h2>
+        <div class="alert alert-ok">
+          ⚡ <strong>Cadastro encontrado no sistema do SENAR!</strong> (<span id="fastMaskedName">Participante</span>)
+          <br />
+          <span style="font-size:13px;">Você já possui cadastro e não precisa preencher o restante do formulário. Clique abaixo para confirmar sua inscrição.</span>
+        </div>
+
+        <div id="fastWaitlistNotice" class="alert alert-warn hidden">
+          📋 Este curso atingiu o limite de vagas titulares. Sua inscrição entrará na <strong>Lista de Reserva</strong>.
+        </div>
+
+        <p class="hint" style="margin: 8px 0 14px; font-size: 13px;">
+          Ao confirmar, você autoriza o uso dos seus dados cadastrados pelo Sindicato Rural e pelo SENAR para efetivar sua matrícula neste curso (LGPD).
+        </p>
+
+        <div>
+          <button type="button" id="fastSubmitBtn" class="btn" onclick="submitFastTrack()">Confirmar Inscrição</button>
+        </div>
+
+        <div class="row-actions">
+          <button type="button" class="link-btn" onclick="switchToFullForm()">✏️ Preciso atualizar meus dados ou preencher a ficha completa</button>
+        </div>
+      </div>
+
+      <!-- ETAPA 2B: Ficha enxuta somente com campos obrigatórios -->
+      <fieldset id="fullFieldset" disabled class="hidden" style="border:0;padding:0;margin:0;">
+        <div class="alert alert-warn">
+          📋 <strong>Cadastro não encontrado — complete seus dados abaixo.</strong><br />
+          <strong>Atenção: todos os dados abaixo são obrigatórios</strong> para concluir seu primeiro cadastro no sistema do SENAR.
+        </div>
+
+        <div class="card">
+          <h2>1. Dados Pessoais e Contato</h2>
+          <div class="grid grid-2">
+            <div class="field" style="grid-column: 1 / -1;">
+              <label for="nome_completo">Nome Completo (sem abreviações) <span class="req">*</span></label>
+              <input id="nome_completo" type="text" required />
+            </div>
+            <div class="field" style="grid-column: 1 / -1;">
+              <label for="nome_mae">Nome Completo da Mãe <span class="req">*</span></label>
+              <input id="nome_mae" type="text" required />
+            </div>
+            <div class="field">
+              <label for="celular">Celular / WhatsApp <span class="req">*</span></label>
+              <input id="celular" inputmode="numeric" maxlength="15" placeholder="(62) 99999-9999" required oninput="maskPhone(this)" />
+            </div>
+            <div class="field">
+              <label for="nacionalidade">Nacionalidade <span class="req">*</span></label>
+              <input id="nacionalidade" type="text" value="Brasileira" required />
+            </div>
+            <div class="field">
+              <label for="estado_naturalidade">Estado de Naturalidade <span class="req">*</span></label>
+              <select id="estado_naturalidade" required onchange="loadCities('estado_naturalidade', 'municipio_naturalidade', '')"></select>
+            </div>
+            <div class="field">
+              <label for="municipio_naturalidade">Município de Naturalidade <span class="req">*</span></label>
+              <select id="municipio_naturalidade" required></select>
+              <input id="municipio_naturalidade_manual" type="text" class="hidden" placeholder="Digite o nome do município" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>2. Perfil do Participante</h2>
+          <div class="grid grid-2">
+            <div class="field">
+              <label for="genero">Gênero <span class="req">*</span></label>
+              <select id="genero" required>
+                <option value="">Selecione</option>
+                <option value="Masculino">Masculino</option>
+                <option value="Feminino">Feminino</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="raca_cor">Raça/Cor <span class="req">*</span></label>
+              <select id="raca_cor" required>
+                <option value="">Selecione</option>
+                <option value="Indígena">Indígena</option>
+                <option value="Branca">Branca</option>
+                <option value="Preta">Preta</option>
+                <option value="Amarela">Amarela</option>
+                <option value="Parda">Parda</option>
+                <option value="Não Informado">Não Informado</option>
+                <option value="Não Declarado">Não Declarado</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="estado_civil">Estado Civil <span class="req">*</span></label>
+              <select id="estado_civil" required>
+                <option value="">Selecione</option>
+                <option value="Solteiro">Solteiro</option>
+                <option value="Casado">Casado</option>
+                <option value="União Estável">União Estável</option>
+                <option value="Desquitado">Desquitado</option>
+                <option value="Divorciado">Divorciado</option>
+                <option value="Separado">Separado</option>
+                <option value="Viúvo">Viúvo</option>
+                <option value="Outros">Outros</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pcd">Pessoa com deficiência? <span class="req">*</span></label>
+              <select id="pcd" required onchange="toggleDeficiencias()">
+                <option value="">Selecione</option>
+                <option value="Não">Não</option>
+                <option value="Sim">Sim</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="situacao_participante">Situação do Participante <span class="req">*</span></label>
+              <select id="situacao_participante" required>
+                <option value="">Selecione</option>
+                <option value="Empregado (TE)">Empregado (TE)</option>
+                <option value="Esposo (a) (ET)">Esposo (a) (ET)</option>
+                <option value="Desempregado (TD)">Desempregado (TD)</option>
+                <option value="Filho(a) (FT)">Filho(a) (FT)</option>
+                <option value="Autônomo (TA)">Autônomo (TA)</option>
+                <option value="Produtor(a) Próprio (PP)">Produtor(a) Próprio (PP)</option>
+                <option value="Esposo(a) (EP)">Esposo(a) (EP)</option>
+                <option value="Filho(a) (FP)">Filho(a) (FP)</option>
+                <option value="Arrendatário (AR)">Arrendatário (AR)</option>
+                <option value="Aposentado (AP)">Aposentado (AP)</option>
+                <option value="Estudante (TE)">Estudante (TE)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="renda_familiar">Renda Familiar <span class="req">*</span></label>
+              <select id="renda_familiar" required>
+                <option value="">Selecione</option>
+                <option value="Até 1/2 salário mínimo">Até 1/2 salário mínimo</option>
+                <option value="De 1/2 a 1 salário mínimo">De 1/2 a 1 salário mínimo</option>
+                <option value="De 1 a 3 salários mínimos">De 1 a 3 salários mínimos</option>
+                <option value="De 3 a 5 salários mínimos">De 3 a 5 salários mínimos</option>
+                <option value="De 5 a 10 salários mínimos">De 5 a 10 salários mínimos</option>
+                <option value="Acima de 10 salários mínimos">Acima de 10 salários mínimos</option>
+              </select>
+            </div>
+            <div class="field" style="grid-column: 1 / -1;">
+              <label for="escolaridade">Escolaridade <span class="req">*</span></label>
+              <select id="escolaridade" required>
+                <option value="">Selecione</option>
+                <option value="Analfabeto">Analfabeto</option>
+                <option value="Até o 5º ano incompleto do ensino fundamental">Até o 5º ano incompleto do ensino fundamental</option>
+                <option value="5º ano completo do ensino fundamental">5º ano completo do ensino fundamental</option>
+                <option value="Do 6º ao 9º ano do ensino fundamental">Do 6º ao 9º ano do ensino fundamental</option>
+                <option value="Ensino fundamental completo">Ensino fundamental completo</option>
+                <option value="Ensino médio incompleto">Ensino médio incompleto</option>
+                <option value="Ensino médio completo">Ensino médio completo</option>
+                <option value="Educação superior incompleto">Educação superior incompleto</option>
+                <option value="Educação superior completo">Educação superior completo</option>
+                <option value="Pós Grad. incompleto">Pós Grad. incompleto</option>
+                <option value="Pós Grad. completo">Pós Grad. completo</option>
+                <option value="Mestrado incompleto">Mestrado incompleto</option>
+                <option value="Mestrado completo">Mestrado completo</option>
+                <option value="Doutorado incompleto">Doutorado incompleto</option>
+                <option value="Doutorado completo">Doutorado completo</option>
+                <option value="Pós Dout.incompleto">Pós Dout.incompleto</option>
+                <option value="Pós Dout.completo">Pós Dout.completo</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="deficienciasBox" class="hidden" style="margin-top: 12px;">
+            <label style="font-size:13px;font-weight:600;color:#374151;">Qual deficiência? <span class="req">*</span></label>
+            <div class="checks-grid">
+              <label class="check-pill"><input type="checkbox" name="deficiencia" value="Física" /> Física</label>
+              <label class="check-pill"><input type="checkbox" name="deficiencia" value="Auditiva" /> Auditiva</label>
+              <label class="check-pill"><input type="checkbox" name="deficiencia" value="Fala" /> Fala</label>
+              <label class="check-pill"><input type="checkbox" name="deficiencia" value="Visual" /> Visual</label>
+              <label class="check-pill"><input type="checkbox" name="deficiencia" value="Mental" /> Mental</label>
+              <label class="check-pill"><input type="checkbox" name="deficiencia" value="Intelectual" /> Intelectual</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>3. Endereço Atual</h2>
+          <div class="grid grid-2">
+            <div class="field">
+              <label for="cep">CEP <span class="req">*</span></label>
+              <input id="cep" inputmode="numeric" maxlength="9" placeholder="00000-000" required oninput="onCepInput(this)" />
+              <div id="cepHint" class="hint">Preenche o endereço automaticamente</div>
+            </div>
+            <div class="field">
+              <label for="logradouro">Logradouro <span class="req">*</span></label>
+              <select id="logradouro" required>
+                <option value="">Selecione</option>
+                <option value="RUA">RUA</option>
+                <option value="AVENIDA">AVENIDA</option>
+                <option value="VIA">VIA</option>
+                <option value="FAZENDA">FAZENDA</option>
+                <option value="RODOVIA">RODOVIA</option>
+                <option value="PRAÇA">PRAÇA</option>
+                <option value="ESTRADA">ESTRADA</option>
+                <option value="PALACIO">PALACIO</option>
+                <option value="ALAMEDA">ALAMEDA</option>
+                <option value="TRAVESSA">TRAVESSA</option>
+                <option value="LOTEAMENTO">LOTEAMENTO</option>
+                <option value="CHÁCARA">CHÁCARA</option>
+                <option value="QUADRA">QUADRA</option>
+              </select>
+            </div>
+            <div class="field" style="grid-column: 1 / -1;">
+              <label for="endereco">Endereço <span class="req">*</span></label>
+              <input id="endereco" type="text" required />
+            </div>
+            <div class="field" style="grid-column: 1 / -1;">
+              <label for="complemento">Complemento <span class="req">*</span></label>
+              <input id="complemento" type="text" placeholder="Casa, Qd/Lt, Fazenda... ou marque Não possui complemento" required />
+              <label style="display:flex;align-items:center;gap:6px;margin-top:4px;font-weight:400;font-size:12px;">
+                <input type="checkbox" id="semComplemento" onchange="toggleSemComplemento(this)" /> Não possui complemento
+              </label>
+            </div>
+            <div class="field" style="grid-column: 1 / -1;">
+              <label for="bairro">Bairro / Região <span class="req">*</span></label>
+              <input id="bairro" type="text" required />
+            </div>
+            <div class="field">
+              <label for="estado_atual">Estado <span class="req">*</span></label>
+              <select id="estado_atual" required onchange="loadCities('estado_atual', 'municipio_atual', '')"></select>
+            </div>
+            <div class="field">
+              <label for="municipio_atual">Município <span class="req">*</span></label>
+              <select id="municipio_atual" required></select>
+              <input id="municipio_atual_manual" type="text" class="hidden" placeholder="Digite o nome do município" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div id="fullWaitlistNotice" class="alert alert-warn hidden">
+            📋 Este curso atingiu o limite de vagas titulares. Sua inscrição será registrada na <strong>Lista de Reserva</strong>.
+          </div>
+          <label class="lgpd-box">
+            <input type="checkbox" id="lgpd_aceito" required />
+            <span>Confirmo que os dados informados são verdadeiros e autorizo seu uso pelo Sindicato Rural e pelo SENAR exclusivamente para efetivação da minha matrícula no treinamento selecionado (LGPD).</span>
+          </label>
+          <div style="margin-top: 14px;">
+            <button type="submit" id="submitBtn" class="btn">Enviar Inscrição</button>
+          </div>
+        </div>
+      </fieldset>
+    </form>
+  </div>
+
+  <script>
+    var API_BASE = 'https://plqqtoodjptudtquojbq.supabase.co/functions/v1/portal-public';
+
+    var URL_PARAMS = new URLSearchParams(window.location.search);
+    var PORTAL_SLUG = (URL_PARAMS.get('m') || URL_PARAMS.get('slug') || '').trim().toLowerCase();
+    var INITIAL_EVENT_ID = (URL_PARAMS.get('evento') || '').trim();
+    var CONFIRM_TOKEN = (URL_PARAMS.get('confirmar') || '').trim();
+
+    var CONFIRM_MODE = Boolean(CONFIRM_TOKEN);
+    var CONFIRM_DATA = null;
+    var LOCKED_EVENT_MODE = false;
+    var EVENTS = [];
+    var ORGANIZATION_NAME = '';
+    var CURRENT_IS_WAITLIST = false;
+
+    var ESTADOS = [
+      ['AC', 'Acre'], ['AL', 'Alagoas'], ['AM', 'Amazonas'], ['AP', 'Amapá'],
+      ['BA', 'Bahia'], ['CE', 'Ceará'], ['DF', 'Distrito Federal'], ['ES', 'Espírito Santo'],
+      ['GO', 'Goiás'], ['MA', 'Maranhão'], ['MG', 'Minas Gerais'], ['MS', 'Mato Grosso do Sul'],
+      ['MT', 'Mato Grosso'], ['PA', 'Pará'], ['PB', 'Paraíba'], ['PE', 'Pernambuco'],
+      ['PI', 'Piauí'], ['PR', 'Paraná'], ['RJ', 'Rio de Janeiro'], ['RN', 'Rio Grande do Norte'],
+      ['RO', 'Rondônia'], ['RR', 'Roraima'], ['RS', 'Rio Grande do Sul'], ['SC', 'Santa Catarina'],
+      ['SE', 'Sergipe'], ['SP', 'São Paulo'], ['TO', 'Tocantins']
+    ];
+    var NOME_TO_UF = {};
+    var UF_TO_NOME = {};
+    ESTADOS.forEach(function (item) {
+      UF_TO_NOME[item[0]] = item[1];
+      NOME_TO_UF[item[1]] = item[0];
+    });
+
+    function escapeHtml(text) {
+      return String(text == null ? '' : text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function apiGet(params) {
+      var qs = new URLSearchParams(params);
+      return fetch(API_BASE + '?' + qs.toString(), { method: 'GET' })
+        .then(function (r) {
+          return r.json().catch(function () {
+            return { ok: false, message: 'Resposta inválida do servidor.' };
+          });
+        });
+    }
+
+    function apiPost(payload) {
+      return fetch(API_BASE, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      }).then(function (r) {
+        return r.json().catch(function () {
+          return { ok: false, message: 'Resposta inválida do servidor.' };
+        });
+      });
+    }
+
+    function getBadgePrefix() {
+      return ORGANIZATION_NAME ? ORGANIZATION_NAME + ' / SENAR' : 'Sindicato Rural / SENAR';
+    }
+
+    function populateStates(selectId, defaultVal) {
+      var sel = document.getElementById(selectId);
+      sel.innerHTML = '<option value="">Selecione</option>';
+      ESTADOS.forEach(function (item) {
+        var opt = document.createElement('option');
+        opt.value = item[1];
+        opt.textContent = item[1];
+        if (defaultVal && item[1] === defaultVal) opt.selected = true;
+        sel.appendChild(opt);
+      });
+    }
+
+    function formatDateBr(iso) {
+      if (!iso) return '';
+      var p = iso.split('-');
+      return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : iso;
+    }
+
+    function formatDeadlineBr(isoLocal) {
+      if (!isoLocal) return '';
+      var raw = String(isoLocal).trim();
+      if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}.*(Z|[+-]\d{2}:?\d{2})$/i.test(raw)) {
+        var d = new Date(raw);
+        if (!isNaN(d.getTime())) {
+          var dd = ('0' + d.getDate()).slice(-2);
+          var mm = ('0' + (d.getMonth() + 1)).slice(-2);
+          var yyyy = d.getFullYear();
+          var hh = ('0' + d.getHours()).slice(-2);
+          var mi = ('0' + d.getMinutes()).slice(-2);
+          return dd + '/' + mm + '/' + yyyy + ' às ' + hh + ':' + mi;
+        }
+      }
+      var m = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}:\d{2}))?/.exec(raw);
+      if (!m) return raw;
+      var dt = m[3] + '/' + m[2] + '/' + m[1];
+      return m[4] ? dt + ' às ' + m[4] : dt;
+    }
+
+    function showPortalError(msg) {
+      document.getElementById('loadingCard').classList.add('hidden');
+      document.getElementById('heroBadge').textContent = getBadgePrefix() + ' • Portal de Inscrições';
+      document.getElementById('heroTitle').textContent = 'Cursos Gratuitos SENAR';
+      document.getElementById('portalErrorText').textContent = msg;
+      document.getElementById('portalErrorCard').classList.remove('hidden');
+    }
+
+    function initConfirmView() {
+      document.getElementById('heroBadge').textContent = getBadgePrefix() + ' • Confirmação de Presença';
+      document.getElementById('confirmView').classList.remove('hidden');
+
+      if (!CONFIRM_DATA || !CONFIRM_DATA.found) {
+        document.getElementById('heroTitle').textContent = 'Confirmação de Presença';
+        document.getElementById('heroMeta').innerHTML = '';
+        document.getElementById('confirmInvalidBox').classList.remove('hidden');
+        return;
+      }
+
+      document.getElementById('confirmValidBox').classList.remove('hidden');
+      document.getElementById('heroTitle').textContent = CONFIRM_DATA.event_title || 'Curso SENAR';
+      var dataTxt = formatDateBr(CONFIRM_DATA.start_date);
+      if (CONFIRM_DATA.end_date && CONFIRM_DATA.end_date !== CONFIRM_DATA.start_date) {
+        dataTxt += ' a ' + formatDateBr(CONFIRM_DATA.end_date);
+      }
+      document.getElementById('heroMeta').innerHTML =
+        '<div>📅 Data: ' + escapeHtml(dataTxt) + '</div>' +
+        '<div>⏰ Horário: ' + escapeHtml(CONFIRM_DATA.start_time || '08:00') + ' às ' + escapeHtml(CONFIRM_DATA.end_time || '17:00') + '</div>' +
+        '<div>📍 Local: ' + escapeHtml(CONFIRM_DATA.location || 'A definir') + '</div>';
+
+      document.getElementById('confirmMaskedName').textContent = CONFIRM_DATA.masked_name || 'Participante';
+
+      var isReserve = CONFIRM_DATA.tipo === 'RESERVA';
+      document.getElementById('confirmWaitlistBanner').classList.toggle('hidden', !isReserve);
+
+      var btnYes = document.getElementById('btnConfirmYes');
+      btnYes.textContent = isReserve
+        ? '✅ Sim, quero a vaga e confirmo presença'
+        : '✅ Sim, confirmo minha presença';
+
+      var deadlineBox = document.getElementById('confirmDeadlineBox');
+      if (CONFIRM_DATA.prazo_confirmacao && CONFIRM_DATA.status !== 'EXPIRADO') {
+        deadlineBox.innerHTML = isReserve
+          ? '⏳ <strong>Prazo para aceitar a vaga de reserva:</strong> até ' +
+            escapeHtml(formatDeadlineBr(CONFIRM_DATA.prazo_confirmacao)) +
+            '. Caso não confirme dentro do prazo, a vaga será oferecida ao próximo participante da lista.'
+          : '⏳ <strong>Prazo para confirmar:</strong> até ' +
+            escapeHtml(formatDeadlineBr(CONFIRM_DATA.prazo_confirmacao)) +
+            '. Caso não confirme até o prazo, a vaga poderá ser repassada à Lista de Reserva.';
+        deadlineBox.classList.remove('hidden');
+      }
+
+      var curStatusBox = document.getElementById('confirmCurrentStatus');
+      if (CONFIRM_DATA.status === 'CONFIRMADO') {
+        curStatusBox.className = 'alert alert-ok';
+        curStatusBox.textContent = '✅ Você já confirmou sua presença neste curso. Caso tenha ocorrido algum imprevisto e não possa ir, avise clicando em "Não poderei ir" abaixo.';
+        curStatusBox.classList.remove('hidden');
+      } else if (CONFIRM_DATA.status === 'DESISTIU') {
+        curStatusBox.className = 'alert alert-warn';
+        curStatusBox.textContent = '⚠️ Sua resposta anterior foi: Não poderei ir (vaga liberada).';
+        curStatusBox.classList.remove('hidden');
+      } else if (CONFIRM_DATA.status === 'EXPIRADO') {
+        curStatusBox.className = 'alert alert-warn';
+        curStatusBox.textContent =
+          '⏱️ O prazo para confirmar esta vaga de reserva expirou e a vaga foi liberada para o próximo participante da lista de espera.';
+        curStatusBox.classList.remove('hidden');
+        document.getElementById('confirmWaitlistBanner').classList.add('hidden');
+        document.getElementById('confirmButtonsBox').classList.add('hidden');
+      }
+    }
+
+    function showDeclineStep() {
+      document.getElementById('declineConfirmBox').classList.remove('hidden');
+    }
+
+    function hideDeclineStep() {
+      document.getElementById('declineConfirmBox').classList.add('hidden');
+    }
+
+    function submitConfirmationDecision(decision) {
+      if (!CONFIRM_DATA || !CONFIRM_DATA.token) return;
+      var errBox = document.getElementById('confirmErrorBox');
+      var resBox = document.getElementById('confirmResultBanner');
+      errBox.classList.add('hidden');
+
+      var btnYes = document.getElementById('btnConfirmYes');
+      var btnNo = document.getElementById('btnConfirmNo');
+      var btnDecline = document.getElementById('btnConfirmDeclineFinal');
+      btnYes.disabled = true;
+      btnNo.disabled = true;
+      if (btnDecline) btnDecline.disabled = true;
+
+      apiPost({
+        action: 'respond_confirmation',
+        token: CONFIRM_DATA.token,
+        decision: decision,
+      })
+        .then(function (res) {
+          btnYes.disabled = false;
+          btnNo.disabled = false;
+          if (btnDecline) btnDecline.disabled = false;
+          if (!res || !res.ok) {
+            errBox.textContent = (res && res.message) ? res.message : 'Erro ao registrar confirmação.';
+            errBox.classList.remove('hidden');
+            return;
+          }
+          document.getElementById('declineConfirmBox').classList.add('hidden');
+          document.getElementById('confirmButtonsBox').classList.add('hidden');
+          document.getElementById('confirmCurrentStatus').classList.add('hidden');
+          resBox.className = decision === 'CONFIRMADO' ? 'alert alert-ok' : 'alert alert-warn';
+          resBox.textContent =
+            (decision === 'CONFIRMADO' ? '✅ ' : 'ℹ️ ') +
+            (res.message || 'Resposta registrada com sucesso!');
+          resBox.classList.remove('hidden');
+        })
+        .catch(function (err) {
+          btnYes.disabled = false;
+          btnNo.disabled = false;
+          if (btnDecline) btnDecline.disabled = false;
+          errBox.textContent = (err && err.message) ? err.message : 'Erro ao registrar confirmação.';
+          errBox.classList.remove('hidden');
+        });
+    }
+
+    function renderRegistrationPage() {
+      document.getElementById('heroBadge').textContent = getBadgePrefix() + ' • Inscrição Gratuita';
+
+      populateStates('estado_naturalidade', 'Goiás');
+      populateStates('estado_atual', 'Goiás');
+      loadCities('estado_naturalidade', 'municipio_naturalidade', '');
+      loadCities('estado_atual', 'municipio_atual', '');
+
+      if (!EVENTS || EVENTS.length === 0) {
+        document.getElementById('heroTitle').textContent = 'Cursos SENAR';
+        document.getElementById('emptyState').classList.remove('hidden');
+        return;
+      }
+
+      var sel = document.getElementById('event_id');
+      sel.innerHTML = '';
+      var matchedInitial = false;
+      EVENTS.forEach(function (ev) {
+        var opt = document.createElement('option');
+        opt.value = ev.id;
+        opt.textContent = ev.title + ' (' + formatDateBr(ev.start_date) + ')' + (ev.is_full ? ' [Lista de Reserva]' : '');
+        if (INITIAL_EVENT_ID && String(ev.id) === String(INITIAL_EVENT_ID)) {
+          opt.selected = true;
+          matchedInitial = true;
+        }
+        sel.appendChild(opt);
+      });
+
+      var isLocked = LOCKED_EVENT_MODE && matchedInitial;
+      document.getElementById('eventSelectField').classList.toggle('hidden', isLocked);
+      document.getElementById('stepCpfHeading').textContent = isLocked
+        ? 'Passo 1: CPF e Data de Nascimento'
+        : 'Passo 1: Curso, CPF e Data de Nascimento';
+      document.getElementById('resetCpfBtn').textContent = isLocked
+        ? '🔄 Trocar CPF ou Data de Nascimento'
+        : '🔄 Trocar CPF, data ou curso';
+      document.getElementById('alreadyResetBtn').textContent = isLocked
+        ? 'Consultar outro CPF'
+        : 'Consultar outro CPF ou curso';
+
+      var noticeEl = document.getElementById('eventMissingNotice');
+      if (INITIAL_EVENT_ID && !matchedInitial) {
+        noticeEl.textContent =
+          'O curso solicitado (#' +
+          INITIAL_EVENT_ID +
+          ') não está aberto no momento. Confira abaixo os cursos disponíveis para inscrição.';
+        noticeEl.classList.remove('hidden');
+      } else {
+        noticeEl.classList.add('hidden');
+      }
+
+      document.getElementById('regForm').classList.remove('hidden');
+      onEventChange();
+    }
+
+    function initPage() {
+      if (CONFIRM_MODE) {
+        apiGet({ action: 'confirmation', token: CONFIRM_TOKEN })
+          .then(function (res) {
+            document.getElementById('loadingCard').classList.add('hidden');
+            ORGANIZATION_NAME = (res && res.organizationName) || '';
+            CONFIRM_DATA = (res && res.confirmation) || { found: false };
+            initConfirmView();
+          })
+          .catch(function () {
+            showPortalError('Erro de conexão ao buscar link de confirmação.');
+          });
+        return;
+      }
+
+      if (!PORTAL_SLUG) {
+        showPortalError('Link de inscrição incompleto. Solicite o link completo enviado pelo Sindicato Rural.');
+        return;
+      }
+
+      apiGet({ action: 'events', m: PORTAL_SLUG, evento: INITIAL_EVENT_ID })
+        .then(function (res) {
+          document.getElementById('loadingCard').classList.add('hidden');
+          if (!res || !res.ok) {
+            showPortalError((res && res.message) || 'Portal de inscrições não encontrado.');
+            return;
+          }
+          ORGANIZATION_NAME = res.organizationName || '';
+          LOCKED_EVENT_MODE = Boolean(res.lockedEventMode);
+          EVENTS = Array.isArray(res.events) ? res.events : [];
+          renderRegistrationPage();
+        })
+        .catch(function () {
+          showPortalError('Erro de conexão ao carregar cursos disponíveis. Tente novamente em instantes.');
+        });
+    }
+
+    function resetToCpfStep() {
+      document.getElementById('formError').classList.add('hidden');
+      document.getElementById('alreadyRegisteredCard').classList.add('hidden');
+      document.getElementById('fastTrackCard').classList.add('hidden');
+      document.getElementById('fullFieldset').classList.add('hidden');
+      document.getElementById('fullFieldset').disabled = true;
+      document.getElementById('cpf').readOnly = false;
+      document.getElementById('dt_nascimento').readOnly = false;
+      if (!LOCKED_EVENT_MODE) {
+        document.getElementById('event_id').disabled = false;
+      }
+      document.getElementById('cpfStepActions').classList.remove('hidden');
+      document.getElementById('cpfLockedActions').classList.add('hidden');
+      document.getElementById('checkCpfBtn').disabled = false;
+      document.getElementById('checkCpfBtn').textContent = 'Verificar Cadastro e Continuar';
+    }
+
+    function resetFormForAnother() {
+      var selId = document.getElementById('event_id').value;
+      document.getElementById('regForm').reset();
+      document.getElementById('event_id').value = selId;
+      document.getElementById('nacionalidade').value = 'Brasileira';
+      document.getElementById('cpfHint').className = 'hint';
+      document.getElementById('cpfHint').textContent = 'Digite os 11 dígitos do seu CPF.';
+      document.getElementById('cepHint').className = 'hint';
+      document.getElementById('cepHint').textContent = 'Preenche o endereço automaticamente';
+      toggleDeficiencias();
+      populateStates('estado_naturalidade', 'Goiás');
+      populateStates('estado_atual', 'Goiás');
+      loadCities('estado_naturalidade', 'municipio_naturalidade', '');
+      loadCities('estado_atual', 'municipio_atual', '');
+      document.getElementById('successCard').classList.add('hidden');
+      document.getElementById('regForm').classList.remove('hidden');
+      resetToCpfStep();
+      onEventChange();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getCityValue(citySelectId) {
+      var sel = document.getElementById(citySelectId);
+      var manual = document.getElementById(citySelectId + '_manual');
+      if (manual && !manual.classList.contains('hidden')) {
+        return (manual.value || '').trim();
+      }
+      return (sel.value || '').trim();
+    }
+
+    function updateWaitlistUi(isFull) {
+      CURRENT_IS_WAITLIST = Boolean(isFull);
+      document.getElementById('heroWaitlistBanner').classList.toggle('hidden', !isFull);
+      document.getElementById('fastWaitlistNotice').classList.toggle('hidden', !isFull);
+      document.getElementById('fullWaitlistNotice').classList.toggle('hidden', !isFull);
+      document.getElementById('fastSubmitBtn').textContent = isFull
+        ? 'Entrar na Lista de Reserva'
+        : 'Confirmar Inscrição';
+      document.getElementById('submitBtn').textContent = isFull
+        ? 'Entrar na Lista de Reserva'
+        : 'Enviar Inscrição';
+    }
+
+    function onEventChange() {
+      var id = document.getElementById('event_id').value;
+      var ev = EVENTS.find(function (item) { return String(item.id) === String(id); }) || EVENTS[0];
+      if (!ev) return;
+
+      document.getElementById('heroTitle').textContent = ev.title;
+      var dataTxt = formatDateBr(ev.start_date);
+      if (ev.end_date && ev.end_date !== ev.start_date) {
+        dataTxt += ' a ' + formatDateBr(ev.end_date);
+      }
+      var isFull = ev.is_full === true || (ev.max_vacancies ? Number(ev.occupied || 0) >= Number(ev.max_vacancies) : false);
+      var vagasHtml = '';
+      if (ev.max_vacancies) {
+        var rest = Math.max(0, Number(ev.max_vacancies) - Number(ev.occupied || 0));
+        vagasHtml = isFull
+          ? '<div>⚠️ Vagas: Turma completa (' + escapeHtml(ev.max_vacancies) + '/' + escapeHtml(ev.max_vacancies) + ') — Lista de Reserva aberta</div>'
+          : '<div>👥 Vagas: ' + escapeHtml(rest) + ' disponíveis de ' + escapeHtml(ev.max_vacancies) + '</div>';
+      }
+      var locText = (ev.location || 'A definir') + (ev.municipality ? ' - ' + ev.municipality : '');
+      document.getElementById('heroMeta').innerHTML =
+        '<div>📅 Data: ' + escapeHtml(dataTxt) + '</div>' +
+        '<div>⏰ Horário: ' + escapeHtml(ev.start_time || '08:00') + ' às ' + escapeHtml(ev.end_time || '17:00') + '</div>' +
+        '<div>📍 Local: ' + escapeHtml(locText) + '</div>' +
+        vagasHtml;
+
+      updateWaitlistUi(isFull);
+    }
+
+    function verifyCpfAndContinue() {
+      var errBox = document.getElementById('formError');
+      errBox.classList.add('hidden');
+      var cpf = document.getElementById('cpf').value;
+      var birth = document.getElementById('dt_nascimento').value;
+      var eventId = document.getElementById('event_id').value;
+
+      if (!isValidCpf(cpf)) {
+        errBox.textContent = 'CPF inválido. Por favor confira os 11 dígitos informados.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      if (!birth) {
+        errBox.textContent = 'Informe sua Data de Nascimento para continuar.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      var btn = document.getElementById('checkCpfBtn');
+      btn.disabled = true;
+      btn.textContent = 'Verificando cadastro...';
+
+      apiPost({
+        action: 'check_cpf',
+        slug: PORTAL_SLUG,
+        event_id: eventId,
+        cpf: cpf,
+        dt_nascimento: birth,
+      })
+        .then(function (res) {
+          btn.disabled = false;
+          btn.textContent = 'Verificar Cadastro e Continuar';
+
+          if (!res || !res.ok) {
+            errBox.textContent = (res && res.message) ? res.message : 'Não foi possível verificar o cadastro.';
+            errBox.classList.remove('hidden');
+            return;
+          }
+
+          document.getElementById('cpf').readOnly = true;
+          document.getElementById('dt_nascimento').readOnly = true;
+          document.getElementById('event_id').disabled = true;
+          document.getElementById('cpfStepActions').classList.add('hidden');
+          document.getElementById('cpfLockedActions').classList.remove('hidden');
+          updateWaitlistUi(res.isWaitlist);
+
+          if (res.alreadyRegisteredForEvent) {
+            var nameSuffix = res.maskedName ? ' (' + res.maskedName + ')' : '';
+            document.getElementById('alreadyRegisteredText').textContent = res.existingIsWaitlist
+              ? 'Este CPF já está inscrito na Lista de Reserva deste curso' + nameSuffix + '.'
+              : 'Este CPF já possui inscrição confirmada neste curso' + nameSuffix + '.';
+            document.getElementById('alreadyRegisteredCard').classList.remove('hidden');
+            return;
+          }
+
+          if (res.known) {
+            document.getElementById('fastMaskedName').textContent = res.maskedName || 'Cadastro encontrado';
+            document.getElementById('fastTrackCard').classList.remove('hidden');
+          } else {
+            switchToFullForm();
+          }
+        })
+        .catch(function (err) {
+          btn.disabled = false;
+          btn.textContent = 'Verificar Cadastro e Continuar';
+          errBox.textContent = (err && err.message) ? err.message : 'Erro ao consultar cadastro.';
+          errBox.classList.remove('hidden');
+        });
+    }
+
+    function switchToFullForm() {
+      document.getElementById('fastTrackCard').classList.add('hidden');
+      var fs = document.getElementById('fullFieldset');
+      fs.disabled = false;
+      fs.classList.remove('hidden');
+      window.scrollTo({ top: document.getElementById('stepCpfCard').offsetHeight + 40, behavior: 'smooth' });
+    }
+
+    function submitFastTrack() {
+      var errBox = document.getElementById('formError');
+      errBox.classList.add('hidden');
+
+      var birth = document.getElementById('dt_nascimento').value;
+      if (!birth) {
+        errBox.textContent = 'Informe a Data de Nascimento para concluir a inscrição.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      var btn = document.getElementById('fastSubmitBtn');
+      var origText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Confirmando inscrição...';
+
+      var payload = {
+        fast_track: true,
+        event_id: document.getElementById('event_id').value,
+        cpf: document.getElementById('cpf').value,
+        dt_nascimento: birth,
+        lgpd_aceito: true,
+      };
+
+      apiPost({
+        action: 'submit_registration',
+        slug: PORTAL_SLUG,
+        payload: payload,
+      })
+        .then(function (res) {
+          btn.disabled = false;
+          btn.textContent = origText;
+          if (!res || !res.ok) {
+            errBox.textContent = (res && res.message) ? res.message : 'Erro ao confirmar inscrição.';
+            errBox.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+          }
+          showSuccessScreen(res);
+        })
+        .catch(function (err) {
+          btn.disabled = false;
+          btn.textContent = origText;
+          errBox.textContent = (err && err.message) ? err.message : 'Erro ao confirmar inscrição.';
+          errBox.classList.remove('hidden');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+
+    function showSuccessScreen(res) {
+      document.getElementById('regForm').classList.add('hidden');
+      document.getElementById('successCard').classList.remove('hidden');
+      document.getElementById('successMsg').textContent = res.message + ' (' + res.registrationId + ')';
+      document.getElementById('successWaitlistNote').classList.toggle('hidden', !res.isWaitlist);
+      document.getElementById('successDetails').textContent =
+        'Curso: ' + res.eventTitle + ' • Data: ' + formatDateBr(res.startDate) +
+        ' • Horário: ' + res.startTime + ' às ' + res.endTime +
+        ' • Local: ' + (res.location || 'A definir');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function loadCities(stateSelectId, citySelectId, preselectName) {
+      var stateName = document.getElementById(stateSelectId).value;
+      var uf = NOME_TO_UF[stateName];
+      var citySel = document.getElementById(citySelectId);
+      var manualInput = document.getElementById(citySelectId + '_manual');
+      if (manualInput) {
+        manualInput.classList.add('hidden');
+        manualInput.required = false;
+      }
+      citySel.classList.remove('hidden');
+      citySel.required = true;
+
+      if (!uf) {
+        citySel.innerHTML = '<option value="">Selecione o estado primeiro</option>';
+        return;
+      }
+      citySel.innerHTML = '<option value="">Carregando municípios...</option>';
+      fetch('https://servicodados.ibge.gov.br/api/v1/localidades/estados/' + uf + '/municipios?orderBy=nome')
+        .then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        })
+        .then(function (list) {
+          if (!Array.isArray(list) || list.length === 0) throw new Error('Lista vazia');
+          citySel.innerHTML = '<option value="">Selecione o município</option>';
+          list.forEach(function (city) {
+            var opt = document.createElement('option');
+            opt.value = city.nome;
+            opt.textContent = city.nome;
+            if (preselectName && city.nome.toLowerCase() === preselectName.toLowerCase()) {
+              opt.selected = true;
+            }
+            citySel.appendChild(opt);
+          });
+        })
+        .catch(function () {
+          if (manualInput) {
+            citySel.classList.add('hidden');
+            citySel.required = false;
+            manualInput.classList.remove('hidden');
+            manualInput.required = true;
+            if (preselectName) manualInput.value = preselectName;
+          } else {
+            citySel.innerHTML = '<option value="">Não foi possível carregar lista</option>';
+          }
+        });
+    }
+
+    function isValidCpf(cpf) {
+      cpf = (cpf || '').replace(/\D/g, '');
+      if (cpf.length !== 11 || /^(\d)\1{10}$/.test(cpf)) return false;
+      var sum = 0;
+      for (var i = 0; i < 9; i++) sum += parseInt(cpf.charAt(i), 10) * (10 - i);
+      var rem = (sum * 10) % 11;
+      if (rem === 10) rem = 0;
+      if (rem !== parseInt(cpf.charAt(9), 10)) return false;
+      sum = 0;
+      for (var j = 0; j < 10; j++) sum += parseInt(cpf.charAt(j), 10) * (11 - j);
+      rem = (sum * 10) % 11;
+      if (rem === 10) rem = 0;
+      return rem === parseInt(cpf.charAt(10), 10);
+    }
+
+    function onCpfInput(el) {
+      var d = el.value.replace(/\D/g, '').slice(0, 11);
+      var formatted = d;
+      if (d.length > 9) formatted = d.slice(0,3)+'.'+d.slice(3,6)+'.'+d.slice(6,9)+'-'+d.slice(9);
+      else if (d.length > 6) formatted = d.slice(0,3)+'.'+d.slice(3,6)+'.'+d.slice(6);
+      else if (d.length > 3) formatted = d.slice(0,3)+'.'+d.slice(3);
+      el.value = formatted;
+
+      var hint = document.getElementById('cpfHint');
+      if (d.length < 11) {
+        hint.className = 'hint';
+        hint.textContent = 'Digite os 11 dígitos do seu CPF.';
+      } else if (isValidCpf(d)) {
+        hint.className = 'hint ok';
+        hint.textContent = '✓ CPF válido — informe sua Data de Nascimento e continue.';
+      } else {
+        hint.className = 'hint err';
+        hint.textContent = '✗ CPF inválido. Confira os dígitos.';
+      }
+    }
+
+    function maskPhone(el) {
+      var d = el.value.replace(/\D/g, '').slice(0, 11);
+      if (!d) { el.value = ''; return; }
+      if (d.length <= 2) el.value = '(' + d;
+      else if (d.length <= 6) el.value = '(' + d.slice(0,2) + ') ' + d.slice(2);
+      else if (d.length <= 10) el.value = '(' + d.slice(0,2) + ') ' + d.slice(2,6) + '-' + d.slice(6);
+      else el.value = '(' + d.slice(0,2) + ') ' + d.slice(2,7) + '-' + d.slice(7);
+    }
+
+    function onCepInput(el) {
+      var d = el.value.replace(/\D/g, '').slice(0, 8);
+      el.value = d.length > 5 ? d.slice(0,5) + '-' + d.slice(5) : d;
+      var hint = document.getElementById('cepHint');
+      if (d.length !== 8) {
+        hint.className = 'hint';
+        hint.textContent = 'Preenche o endereço automaticamente';
+        return;
+      }
+      hint.textContent = 'Buscando endereço...';
+      fetch('https://viacep.com.br/ws/' + d + '/json/')
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          if (data.erro) {
+            hint.className = 'hint err';
+            hint.textContent = 'CEP não encontrado. Preencha manualmente.';
+            return;
+          }
+          hint.className = 'hint ok';
+          hint.textContent = '✓ Endereço localizado';
+          if (data.logradouro) {
+            document.getElementById('endereco').value = data.logradouro;
+            var upper = data.logradouro.toUpperCase();
+            var logSel = document.getElementById('logradouro');
+            var opts = ['RUA','AVENIDA','VIA','FAZENDA','RODOVIA','PRAÇA','ESTRADA','PALACIO','ALAMEDA','TRAVESSA','LOTEAMENTO','CHÁCARA','QUADRA'];
+            var matched = opts.find(function (o) { return upper.indexOf(o + ' ') === 0; });
+            if (matched) logSel.value = matched;
+          }
+          if (data.bairro) document.getElementById('bairro').value = data.bairro;
+          if (data.uf && UF_TO_NOME[data.uf]) {
+            document.getElementById('estado_atual').value = UF_TO_NOME[data.uf];
+            loadCities('estado_atual', 'municipio_atual', data.localidade || '');
+          }
+        })
+        .catch(function () {
+          hint.className = 'hint';
+          hint.textContent = 'Preencha o endereço manualmente.';
+        });
+    }
+
+    function toggleDeficiencias() {
+      var pcd = document.getElementById('pcd').value;
+      var box = document.getElementById('deficienciasBox');
+      if (pcd === 'Sim') box.classList.remove('hidden');
+      else box.classList.add('hidden');
+    }
+
+    function toggleSemComplemento(cb) {
+      var input = document.getElementById('complemento');
+      if (cb.checked) {
+        input.value = 'Sem complemento';
+      } else if (input.value === 'Sem complemento') {
+        input.value = '';
+      }
+    }
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      var errBox = document.getElementById('formError');
+      errBox.classList.add('hidden');
+
+      var cpf = document.getElementById('cpf').value;
+      var dtNascimento = document.getElementById('dt_nascimento').value;
+      if (!isValidCpf(cpf)) {
+        errBox.textContent = 'CPF inválido. Por favor verifique.';
+        errBox.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      if (!dtNascimento) {
+        errBox.textContent = 'Informe sua Data de Nascimento.';
+        errBox.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      var celularVal = document.getElementById('celular').value;
+      if (celularVal.replace(/\D/g, '').length < 10) {
+        errBox.textContent = 'Informe um número de Celular / WhatsApp válido com DDD.';
+        errBox.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      var cepVal = document.getElementById('cep').value;
+      if (cepVal.replace(/\D/g, '').length !== 8) {
+        errBox.textContent = 'Informe um CEP válido com 8 dígitos.';
+        errBox.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      var defs = [];
+      if (document.getElementById('pcd').value === 'Sim') {
+        document.querySelectorAll('input[name="deficiencia"]:checked').forEach(function (cb) {
+          defs.push(cb.value);
+        });
+        if (defs.length === 0) {
+          errBox.textContent = 'Selecione pelo menos uma opção em "Qual deficiência?".';
+          errBox.classList.remove('hidden');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+      }
+
+      var payload = {
+        fast_track: false,
+        event_id: document.getElementById('event_id').value,
+        cpf: cpf,
+        dt_nascimento: dtNascimento,
+        nome_completo: document.getElementById('nome_completo').value,
+        nome_mae: document.getElementById('nome_mae').value,
+        nacionalidade: document.getElementById('nacionalidade').value,
+        estado_naturalidade: document.getElementById('estado_naturalidade').value,
+        municipio_naturalidade: getCityValue('municipio_naturalidade'),
+        celular: celularVal,
+        genero: document.getElementById('genero').value,
+        raca_cor: document.getElementById('raca_cor').value,
+        estado_civil: document.getElementById('estado_civil').value,
+        pcd: document.getElementById('pcd').value,
+        deficiencias: defs,
+        situacao_participante: document.getElementById('situacao_participante').value,
+        renda_familiar: document.getElementById('renda_familiar').value,
+        escolaridade: document.getElementById('escolaridade').value,
+        cep: cepVal,
+        logradouro: document.getElementById('logradouro').value,
+        endereco: document.getElementById('endereco').value,
+        complemento: document.getElementById('complemento').value || 'Sem complemento',
+        bairro: document.getElementById('bairro').value,
+        estado_atual: document.getElementById('estado_atual').value,
+        municipio_atual: getCityValue('municipio_atual'),
+        lgpd_aceito: document.getElementById('lgpd_aceito').checked,
+      };
+
+      var btn = document.getElementById('submitBtn');
+      var origText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Enviando inscrição...';
+
+      apiPost({
+        action: 'submit_registration',
+        slug: PORTAL_SLUG,
+        payload: payload,
+      })
+        .then(function (res) {
+          btn.disabled = false;
+          btn.textContent = origText;
+          if (!res || !res.ok) {
+            errBox.textContent = (res && res.message) ? res.message : 'Erro ao enviar inscrição.';
+            errBox.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+          }
+          showSuccessScreen(res);
+        })
+        .catch(function (err) {
+          btn.disabled = false;
+          btn.textContent = origText;
+          errBox.textContent = (err && err.message) ? err.message : 'Erro ao enviar inscrição.';
+          errBox.classList.remove('hidden');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+
+    initPage();
+  </script>
+</body>
+</html>
